@@ -3,6 +3,7 @@ package errors
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -18,7 +19,7 @@ func Error(err error) error {
 		code = codes.ResourceExhausted
 	case errors.Is(err, fs_db.ErrNotFound):
 		code = codes.NotFound
-	case errors.Is(err, fs_db.ErrEmptyKey):
+	case errors.Is(err, fs_db.ErrEmptyKey), errors.Is(err, fs_db.ErrInvalidRange):
 		code = codes.InvalidArgument
 	case errors.Is(err, fs_db.ErrTxNotFound):
 		code = codes.Aborted
@@ -44,6 +45,9 @@ func ClientError(err error) error {
 
 	switch st.Code() { //nolint:exhaustive
 	case codes.InvalidArgument:
+		if strings.Contains(st.Message(), fs_db.ErrInvalidRange.Error()) {
+			return fmt.Errorf("%s: %w", st.Message(), fs_db.ErrInvalidRange)
+		}
 		return fmt.Errorf("%s: %w", st.Message(), fs_db.ErrEmptyKey)
 	case codes.NotFound:
 		return fmt.Errorf("%s: %w", st.Message(), fs_db.ErrNotFound)
@@ -71,6 +75,8 @@ func errorToPbError(err error) *store.Error {
 		errCode = store.ErrorCode_ErrNotFound
 	case errors.Is(err, fs_db.ErrEmptyKey):
 		errCode = store.ErrorCode_ErrEmptyKey
+	case errors.Is(err, fs_db.ErrInvalidRange):
+		errCode = store.ErrorCode_ErrInvalidRange
 	case errors.Is(err, fs_db.ErrHeaderNotFound):
 		errCode = store.ErrorCode_ErrHeaderNotFound
 	case errors.Is(err, fs_db.ErrTxNotFound):
@@ -103,6 +109,8 @@ func detailsToError(d []any) error { //nolint:cyclop
 			return fmt.Errorf("%s: %w", err.GetMessage(), fs_db.ErrNotFound)
 		case store.ErrorCode_ErrEmptyKey:
 			return fmt.Errorf("%s: %w", err.GetMessage(), fs_db.ErrEmptyKey)
+		case store.ErrorCode_ErrInvalidRange:
+			return fmt.Errorf("%s: %w", err.GetMessage(), fs_db.ErrInvalidRange)
 		case store.ErrorCode_ErrHeaderNotFound:
 			return fmt.Errorf("%s: %w", err.GetMessage(), fs_db.ErrHeaderNotFound)
 		case store.ErrorCode_ErrTxNotFound:

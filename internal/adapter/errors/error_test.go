@@ -52,6 +52,12 @@ func TestError(t *testing.T) {
 			code:    codes.InvalidArgument,
 		},
 		{
+			name:    "invalid range error",
+			err:     fs_db.ErrInvalidRange,
+			errCode: store.ErrorCode_ErrInvalidRange,
+			code:    codes.InvalidArgument,
+		},
+		{
 			name:    "tx not found",
 			err:     fs_db.ErrTxNotFound,
 			errCode: store.ErrorCode_ErrTxNotFound,
@@ -216,6 +222,26 @@ func TestClientError(t *testing.T) {
 				return st.Err()
 			},
 			wantErr: fs_db.ErrEmptyKey,
+		},
+		{
+			name: "ErrInvalidRange",
+			err: func(t *testing.T) error {
+				st, err := status.New(codes.Unknown, errMessage).
+					WithDetails(&store.Error{
+						Code: store.ErrorCode_ErrInvalidRange,
+					})
+				require.NoError(t, err)
+
+				return st.Err()
+			},
+			wantErr: fs_db.ErrInvalidRange,
+		},
+		{
+			name: "invalid range without details",
+			err: func(*testing.T) error {
+				return status.Error(codes.InvalidArgument, fs_db.ErrInvalidRange.Error())
+			},
+			wantErr: fs_db.ErrInvalidRange,
 		},
 		{
 			name: "ErrHeaderNotFound",

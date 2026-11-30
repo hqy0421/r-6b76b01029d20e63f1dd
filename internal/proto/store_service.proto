@@ -48,6 +48,21 @@ message Seek {
   }
 }
 
+// Range is a half-open byte interval [offset, offset+length).
+// Length 0 is a legal empty interval and must not trigger any read.
+message Range {
+  int64 offset = 1;
+  int64 length = 2;
+}
+
+// RangeChunk is a server-delivered piece of a requested range.
+// The chunks of one range arrive in order and cover exactly the
+// resolved interval, nothing outside it.
+message RangeChunk {
+  uint32 range = 1;
+  bytes chunk = 2;
+}
+
 message DataChunk {
   bytes chunk = 1;
   Seek pos = 2;
@@ -86,13 +101,21 @@ message GetFileV2Request {
   oneof data {
     FileHeader header = 1;
     Seek pos = 2;
+    // ranges delivers a group of fragments in a single valid file
+    // view. The server returns only the requested intervals.
+    Ranges ranges = 3;
   }
+}
+
+message Ranges {
+  repeated Range ranges = 1;
 }
 
 message GetFileV2Response {
   oneof data {
     int64 size = 1;
     bytes chunk = 2;
+    RangeChunk range_chunk = 3;
   }
 }
 

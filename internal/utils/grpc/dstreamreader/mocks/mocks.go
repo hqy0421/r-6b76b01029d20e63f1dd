@@ -5,6 +5,7 @@
 //
 //	mockgen -source reader.go -destination mocks/mocks.go -typed true
 //
+
 // Package mock_dstreamreader is a generated GoMock package.
 package mock_dstreamreader
 
@@ -20,6 +21,7 @@ import (
 type MockResponse struct {
 	ctrl     *gomock.Controller
 	recorder *MockResponseMockRecorder
+	isgomock struct{}
 }
 
 // MockResponseMockRecorder is the mock recorder for MockResponse.
@@ -48,31 +50,332 @@ func (m *MockResponse) GetChunk() []byte {
 }
 
 // GetChunk indicates an expected call of GetChunk.
-func (mr *MockResponseMockRecorder) GetChunk() *ResponseGetChunkCall {
+func (mr *MockResponseMockRecorder) GetChunk() *MockResponseGetChunkCall {
 	mr.mock.ctrl.T.Helper()
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetChunk", reflect.TypeOf((*MockResponse)(nil).GetChunk))
-	return &ResponseGetChunkCall{Call: call}
+	return &MockResponseGetChunkCall{Call: call}
 }
 
-// ResponseGetChunkCall wrap *gomock.Call
-type ResponseGetChunkCall struct {
+// MockResponseGetChunkCall wrap *gomock.Call
+type MockResponseGetChunkCall struct {
 	*gomock.Call
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *ResponseGetChunkCall) Return(arg0 []byte) *ResponseGetChunkCall {
+func (c *MockResponseGetChunkCall) Return(arg0 []byte) *MockResponseGetChunkCall {
 	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *ResponseGetChunkCall) Do(f func() []byte) *ResponseGetChunkCall {
+func (c *MockResponseGetChunkCall) Do(f func() []byte) *MockResponseGetChunkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *ResponseGetChunkCall) DoAndReturn(f func() []byte) *ResponseGetChunkCall {
+func (c *MockResponseGetChunkCall) DoAndReturn(f func() []byte) *MockResponseGetChunkCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// MockRangeChunk is a mock of RangeChunk interface.
+type MockRangeChunk struct {
+	ctrl     *gomock.Controller
+	recorder *MockRangeChunkMockRecorder
+	isgomock struct{}
+}
+
+// MockRangeChunkMockRecorder is the mock recorder for MockRangeChunk.
+type MockRangeChunkMockRecorder struct {
+	mock *MockRangeChunk
+}
+
+// NewMockRangeChunk creates a new mock instance.
+func NewMockRangeChunk(ctrl *gomock.Controller) *MockRangeChunk {
+	mock := &MockRangeChunk{ctrl: ctrl}
+	mock.recorder = &MockRangeChunkMockRecorder{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockRangeChunk) EXPECT() *MockRangeChunkMockRecorder {
+	return m.recorder
+}
+
+// GetChunk mocks base method.
+func (m *MockRangeChunk) GetChunk() []byte {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetChunk")
+	ret0, _ := ret[0].([]byte)
+	return ret0
+}
+
+// GetChunk indicates an expected call of GetChunk.
+func (mr *MockRangeChunkMockRecorder) GetChunk() *MockRangeChunkGetChunkCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetChunk", reflect.TypeOf((*MockRangeChunk)(nil).GetChunk))
+	return &MockRangeChunkGetChunkCall{Call: call}
+}
+
+// MockRangeChunkGetChunkCall wrap *gomock.Call
+type MockRangeChunkGetChunkCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockRangeChunkGetChunkCall) Return(arg0 []byte) *MockRangeChunkGetChunkCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockRangeChunkGetChunkCall) Do(f func() []byte) *MockRangeChunkGetChunkCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockRangeChunkGetChunkCall) DoAndReturn(f func() []byte) *MockRangeChunkGetChunkCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// GetRange mocks base method.
+func (m *MockRangeChunk) GetRange() uint32 {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetRange")
+	ret0, _ := ret[0].(uint32)
+	return ret0
+}
+
+// GetRange indicates an expected call of GetRange.
+func (mr *MockRangeChunkMockRecorder) GetRange() *MockRangeChunkGetRangeCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRange", reflect.TypeOf((*MockRangeChunk)(nil).GetRange))
+	return &MockRangeChunkGetRangeCall{Call: call}
+}
+
+// MockRangeChunkGetRangeCall wrap *gomock.Call
+type MockRangeChunkGetRangeCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockRangeChunkGetRangeCall) Return(arg0 uint32) *MockRangeChunkGetRangeCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockRangeChunkGetRangeCall) Do(f func() uint32) *MockRangeChunkGetRangeCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockRangeChunkGetRangeCall) DoAndReturn(f func() uint32) *MockRangeChunkGetRangeCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// MockRangeResponse is a mock of RangeResponse interface.
+type MockRangeResponse struct {
+	ctrl     *gomock.Controller
+	recorder *MockRangeResponseMockRecorder
+	isgomock struct{}
+}
+
+// MockRangeResponseMockRecorder is the mock recorder for MockRangeResponse.
+type MockRangeResponseMockRecorder struct {
+	mock *MockRangeResponse
+}
+
+// NewMockRangeResponse creates a new mock instance.
+func NewMockRangeResponse(ctrl *gomock.Controller) *MockRangeResponse {
+	mock := &MockRangeResponse{ctrl: ctrl}
+	mock.recorder = &MockRangeResponseMockRecorder{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockRangeResponse) EXPECT() *MockRangeResponseMockRecorder {
+	return m.recorder
+}
+
+// GetRangeChunk mocks base method.
+func (m *MockRangeResponse) GetRangeChunk() dstreamreader.RangeChunk {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetRangeChunk")
+	ret0, _ := ret[0].(dstreamreader.RangeChunk)
+	return ret0
+}
+
+// GetRangeChunk indicates an expected call of GetRangeChunk.
+func (mr *MockRangeResponseMockRecorder) GetRangeChunk() *MockRangeResponseGetRangeChunkCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRangeChunk", reflect.TypeOf((*MockRangeResponse)(nil).GetRangeChunk))
+	return &MockRangeResponseGetRangeChunkCall{Call: call}
+}
+
+// MockRangeResponseGetRangeChunkCall wrap *gomock.Call
+type MockRangeResponseGetRangeChunkCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockRangeResponseGetRangeChunkCall) Return(arg0 dstreamreader.RangeChunk) *MockRangeResponseGetRangeChunkCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockRangeResponseGetRangeChunkCall) Do(f func() dstreamreader.RangeChunk) *MockRangeResponseGetRangeChunkCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockRangeResponseGetRangeChunkCall) DoAndReturn(f func() dstreamreader.RangeChunk) *MockRangeResponseGetRangeChunkCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// MockRangeStream is a mock of RangeStream interface.
+type MockRangeStream[Req proto.Message] struct {
+	ctrl     *gomock.Controller
+	recorder *MockRangeStreamMockRecorder[Req]
+	isgomock struct{}
+}
+
+// MockRangeStreamMockRecorder is the mock recorder for MockRangeStream.
+type MockRangeStreamMockRecorder[Req proto.Message] struct {
+	mock *MockRangeStream[Req]
+}
+
+// NewMockRangeStream creates a new mock instance.
+func NewMockRangeStream[Req proto.Message](ctrl *gomock.Controller) *MockRangeStream[Req] {
+	mock := &MockRangeStream[Req]{ctrl: ctrl}
+	mock.recorder = &MockRangeStreamMockRecorder[Req]{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockRangeStream[Req]) EXPECT() *MockRangeStreamMockRecorder[Req] {
+	return m.recorder
+}
+
+// CloseSend mocks base method.
+func (m *MockRangeStream[Req]) CloseSend() error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CloseSend")
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// CloseSend indicates an expected call of CloseSend.
+func (mr *MockRangeStreamMockRecorder[Req]) CloseSend() *MockRangeStreamCloseSendCall[Req] {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CloseSend", reflect.TypeOf((*MockRangeStream[Req])(nil).CloseSend))
+	return &MockRangeStreamCloseSendCall[Req]{Call: call}
+}
+
+// MockRangeStreamCloseSendCall wrap *gomock.Call
+type MockRangeStreamCloseSendCall[Req proto.Message] struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockRangeStreamCloseSendCall[Req]) Return(arg0 error) *MockRangeStreamCloseSendCall[Req] {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockRangeStreamCloseSendCall[Req]) Do(f func() error) *MockRangeStreamCloseSendCall[Req] {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockRangeStreamCloseSendCall[Req]) DoAndReturn(f func() error) *MockRangeStreamCloseSendCall[Req] {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// Recv mocks base method.
+func (m *MockRangeStream[Req]) Recv() (dstreamreader.RangeResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Recv")
+	ret0, _ := ret[0].(dstreamreader.RangeResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Recv indicates an expected call of Recv.
+func (mr *MockRangeStreamMockRecorder[Req]) Recv() *MockRangeStreamRecvCall[Req] {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Recv", reflect.TypeOf((*MockRangeStream[Req])(nil).Recv))
+	return &MockRangeStreamRecvCall[Req]{Call: call}
+}
+
+// MockRangeStreamRecvCall wrap *gomock.Call
+type MockRangeStreamRecvCall[Req proto.Message] struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockRangeStreamRecvCall[Req]) Return(arg0 dstreamreader.RangeResponse, arg1 error) *MockRangeStreamRecvCall[Req] {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockRangeStreamRecvCall[Req]) Do(f func() (dstreamreader.RangeResponse, error)) *MockRangeStreamRecvCall[Req] {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockRangeStreamRecvCall[Req]) DoAndReturn(f func() (dstreamreader.RangeResponse, error)) *MockRangeStreamRecvCall[Req] {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// Send mocks base method.
+func (m *MockRangeStream[Req]) Send(req Req) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Send", req)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// Send indicates an expected call of Send.
+func (mr *MockRangeStreamMockRecorder[Req]) Send(req any) *MockRangeStreamSendCall[Req] {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Send", reflect.TypeOf((*MockRangeStream[Req])(nil).Send), req)
+	return &MockRangeStreamSendCall[Req]{Call: call}
+}
+
+// MockRangeStreamSendCall wrap *gomock.Call
+type MockRangeStreamSendCall[Req proto.Message] struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockRangeStreamSendCall[Req]) Return(arg0 error) *MockRangeStreamSendCall[Req] {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockRangeStreamSendCall[Req]) Do(f func(Req) error) *MockRangeStreamSendCall[Req] {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockRangeStreamSendCall[Req]) DoAndReturn(f func(Req) error) *MockRangeStreamSendCall[Req] {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -81,6 +384,7 @@ func (c *ResponseGetChunkCall) DoAndReturn(f func() []byte) *ResponseGetChunkCal
 type MockStream[Req proto.Message, Resp dstreamreader.Response] struct {
 	ctrl     *gomock.Controller
 	recorder *MockStreamMockRecorder[Req, Resp]
+	isgomock struct{}
 }
 
 // MockStreamMockRecorder is the mock recorder for MockStream.
@@ -109,31 +413,31 @@ func (m *MockStream[Req, Resp]) CloseSend() error {
 }
 
 // CloseSend indicates an expected call of CloseSend.
-func (mr *MockStreamMockRecorder[Req, Resp]) CloseSend() *StreamCloseSendCall[Req, Resp] {
+func (mr *MockStreamMockRecorder[Req, Resp]) CloseSend() *MockStreamCloseSendCall[Req, Resp] {
 	mr.mock.ctrl.T.Helper()
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CloseSend", reflect.TypeOf((*MockStream[Req, Resp])(nil).CloseSend))
-	return &StreamCloseSendCall[Req, Resp]{Call: call}
+	return &MockStreamCloseSendCall[Req, Resp]{Call: call}
 }
 
-// StreamCloseSendCall wrap *gomock.Call
-type StreamCloseSendCall[Req proto.Message, Resp dstreamreader.Response] struct {
+// MockStreamCloseSendCall wrap *gomock.Call
+type MockStreamCloseSendCall[Req proto.Message, Resp dstreamreader.Response] struct {
 	*gomock.Call
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *StreamCloseSendCall[Req, Resp]) Return(arg0 error) *StreamCloseSendCall[Req, Resp] {
+func (c *MockStreamCloseSendCall[Req, Resp]) Return(arg0 error) *MockStreamCloseSendCall[Req, Resp] {
 	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *StreamCloseSendCall[Req, Resp]) Do(f func() error) *StreamCloseSendCall[Req, Resp] {
+func (c *MockStreamCloseSendCall[Req, Resp]) Do(f func() error) *MockStreamCloseSendCall[Req, Resp] {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *StreamCloseSendCall[Req, Resp]) DoAndReturn(f func() error) *StreamCloseSendCall[Req, Resp] {
+func (c *MockStreamCloseSendCall[Req, Resp]) DoAndReturn(f func() error) *MockStreamCloseSendCall[Req, Resp] {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -148,31 +452,31 @@ func (m *MockStream[Req, Resp]) Recv() (Resp, error) {
 }
 
 // Recv indicates an expected call of Recv.
-func (mr *MockStreamMockRecorder[Req, Resp]) Recv() *StreamRecvCall[Req, Resp] {
+func (mr *MockStreamMockRecorder[Req, Resp]) Recv() *MockStreamRecvCall[Req, Resp] {
 	mr.mock.ctrl.T.Helper()
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Recv", reflect.TypeOf((*MockStream[Req, Resp])(nil).Recv))
-	return &StreamRecvCall[Req, Resp]{Call: call}
+	return &MockStreamRecvCall[Req, Resp]{Call: call}
 }
 
-// StreamRecvCall wrap *gomock.Call
-type StreamRecvCall[Req proto.Message, Resp dstreamreader.Response] struct {
+// MockStreamRecvCall wrap *gomock.Call
+type MockStreamRecvCall[Req proto.Message, Resp dstreamreader.Response] struct {
 	*gomock.Call
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *StreamRecvCall[Req, Resp]) Return(arg0 Resp, arg1 error) *StreamRecvCall[Req, Resp] {
+func (c *MockStreamRecvCall[Req, Resp]) Return(arg0 Resp, arg1 error) *MockStreamRecvCall[Req, Resp] {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *StreamRecvCall[Req, Resp]) Do(f func() (Resp, error)) *StreamRecvCall[Req, Resp] {
+func (c *MockStreamRecvCall[Req, Resp]) Do(f func() (Resp, error)) *MockStreamRecvCall[Req, Resp] {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *StreamRecvCall[Req, Resp]) DoAndReturn(f func() (Resp, error)) *StreamRecvCall[Req, Resp] {
+func (c *MockStreamRecvCall[Req, Resp]) DoAndReturn(f func() (Resp, error)) *MockStreamRecvCall[Req, Resp] {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -186,31 +490,31 @@ func (m *MockStream[Req, Resp]) Send(req Req) error {
 }
 
 // Send indicates an expected call of Send.
-func (mr *MockStreamMockRecorder[Req, Resp]) Send(req any) *StreamSendCall[Req, Resp] {
+func (mr *MockStreamMockRecorder[Req, Resp]) Send(req any) *MockStreamSendCall[Req, Resp] {
 	mr.mock.ctrl.T.Helper()
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Send", reflect.TypeOf((*MockStream[Req, Resp])(nil).Send), req)
-	return &StreamSendCall[Req, Resp]{Call: call}
+	return &MockStreamSendCall[Req, Resp]{Call: call}
 }
 
-// StreamSendCall wrap *gomock.Call
-type StreamSendCall[Req proto.Message, Resp dstreamreader.Response] struct {
+// MockStreamSendCall wrap *gomock.Call
+type MockStreamSendCall[Req proto.Message, Resp dstreamreader.Response] struct {
 	*gomock.Call
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *StreamSendCall[Req, Resp]) Return(arg0 error) *StreamSendCall[Req, Resp] {
+func (c *MockStreamSendCall[Req, Resp]) Return(arg0 error) *MockStreamSendCall[Req, Resp] {
 	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *StreamSendCall[Req, Resp]) Do(f func(Req) error) *StreamSendCall[Req, Resp] {
+func (c *MockStreamSendCall[Req, Resp]) Do(f func(Req) error) *MockStreamSendCall[Req, Resp] {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *StreamSendCall[Req, Resp]) DoAndReturn(f func(Req) error) *StreamSendCall[Req, Resp] {
+func (c *MockStreamSendCall[Req, Resp]) DoAndReturn(f func(Req) error) *MockStreamSendCall[Req, Resp] {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

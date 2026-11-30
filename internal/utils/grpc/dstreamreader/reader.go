@@ -19,6 +19,25 @@ type Response interface {
 	GetChunk() []byte
 }
 
+// RangeChunk is one delivered piece of a requested range. The
+// generated proto messages satisfy it directly.
+type RangeChunk interface {
+	GetRange() uint32
+	GetChunk() []byte
+}
+
+// RangeResponse is implemented by responses of the range protocol.
+type RangeResponse interface {
+	GetRangeChunk() RangeChunk
+}
+
+// RangeStream is the stream subset used by the grouped range reader.
+type RangeStream[Req proto.Message] interface {
+	Send(req Req) error
+	Recv() (RangeResponse, error)
+	CloseSend() error
+}
+
 type Stream[Req proto.Message, Resp Response] interface {
 	Send(req Req) error
 	Recv() (Resp, error)

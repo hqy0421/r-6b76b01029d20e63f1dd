@@ -37,5 +37,11 @@ tasks:
       - for: sources
         cmd: protoc -I ./internal/proto --go_out=./internal/proto --go_opt=paths=source_relative --go-grpc_out=./internal/proto --go-grpc_opt=paths=source_relative "{{ .ITEM }}"
 
+  # Offline fallback for environments without the protoc binary. It
+  # drives protoc-gen-go via its plugin protocol from the compiled-in
+  # descriptors. Set PROTOC_GEN_GO to a non-default plugin path.
+  generate:proto:offline:
+    cmd: go run ./.hack/descgen/gen
+
   generate:mocks:
     cmd: go generate ./...

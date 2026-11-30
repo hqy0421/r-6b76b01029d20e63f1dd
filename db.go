@@ -29,6 +29,10 @@ const (
 	IsoLevelDefault = IsoLevelReadCommitted
 )
 
+// Range is a half-open byte interval [Offset, Offset+Length).
+// Length 0 is a legal empty interval.
+type Range = model.Range
+
 // Store provides KV operations with files.
 type Store interface {
 	// Set sets the contents of b using the key.
@@ -54,6 +58,12 @@ type Store interface {
 
 	// Open returns a ReadFile for reading.
 	Open(ctx context.Context, key string) (ReadFile, error)
+
+	// OpenRanges opens one confirmed file view and returns a reader
+	// that delivers exactly the requested fragments, in order, in a
+	// single request. Bytes outside the ranges are never transmitted.
+	// The returned reader must be closed to release the stream.
+	OpenRanges(ctx context.Context, key string, ranges []Range) (io.ReadCloser, error)
 }
 
 // DB provides fs db interface.

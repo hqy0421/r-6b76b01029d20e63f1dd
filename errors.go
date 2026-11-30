@@ -14,6 +14,7 @@ var (
 	ErrEmptyKey        = errors.New("empty key")
 	ErrHeaderNotFound  = errors.New("header not found")
 	ErrInvalidPosition = model.ErrInvalidPosition
+	ErrInvalidRange    = model.ErrInvalidRange
 
 	// Tx errors.
 	ErrTxNotFound      = errors.New("transaction not found")

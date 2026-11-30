@@ -12,6 +12,7 @@ enum ErrorCode {
   ErrNotFound = 2;
   ErrEmptyKey = 3;
   ErrHeaderNotFound = 4;
+  ErrInvalidRange = 5;
 
   // Tx errors
   ErrTxNotFound = 100;

@@ -109,3 +109,12 @@ func (t *tx) Open(ctx context.Context, key string) (ReadFile, error) {
 
 	return wc, nil
 }
+
+func (t *tx) OpenRanges(ctx context.Context, key string, ranges []Range) (io.ReadCloser, error) {
+	r, err := t.store.OpenRanges(t.ctxFn(ctx), key, ranges)
+	if err != nil {
+		return nil, fmt.Errorf("store open ranges: %w", err)
+	}
+
+	return r, nil
+}

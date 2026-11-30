@@ -44,6 +44,10 @@ type Store interface {
 
     // Open returns a ReadFile for reading.
     Open(ctx context.Context, key string) (ReadFile, error)
+
+    // OpenRanges opens one confirmed file view and returns a reader
+    // that delivers exactly the requested fragments in a single request.
+    OpenRanges(ctx context.Context, key string, ranges []Range) (io.ReadCloser, error)
 }
 ```
 

@@ -9,6 +9,7 @@ import (
 var (
 	ErrInvalidFileFormat = errors.New("invalid file format")
 	ErrInvalidPosition   = errors.New("invalid position")
+	ErrInvalidRange      = errors.New("invalid range")
 )
 
 type NotEnoughSpaceError struct {
